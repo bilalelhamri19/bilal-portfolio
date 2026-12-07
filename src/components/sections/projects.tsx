@@ -77,6 +77,8 @@ export default function Projects() {
               project.startDate,
               project.endDate
             );
+            const isCompactSquare =
+              project.imageType === "logo" || project.imageType === "square";
             const isLogo = project.imageType === "logo";
 
             return (
@@ -92,22 +94,31 @@ export default function Projects() {
                 <div
                   className={cn(
                     "relative aspect-[16/10] overflow-hidden border-b border-border",
-                    isLogo
+                    isCompactSquare
                       ? "bg-gradient-to-br from-primary/10 via-surface-elevated to-secondary/10 flex items-center justify-center p-5"
                       : "bg-surface-elevated"
                   )}
                 >
-                  {isLogo ? (
+                  {isCompactSquare ? (
                     <>
                       <div className="absolute inset-0 bg-grid-pattern bg-[size:28px_28px] opacity-30 pointer-events-none" />
-                      <div className="relative z-10 h-full aspect-square max-h-[155px] rounded-2xl bg-white p-4 shadow-lg border border-black/5 transition-transform duration-500 group-hover:scale-105">
+                      <div
+                        className={cn(
+                          "relative z-10 h-full aspect-square max-h-[155px] rounded-2xl overflow-hidden shadow-lg transition-transform duration-500 group-hover:scale-105",
+                          isLogo
+                            ? "bg-white p-4 border border-black/5"
+                            : "bg-surface border border-border"
+                        )}
+                      >
                         <Image
                           src={project.image}
                           alt={project.title}
                           fill
                           sizes="160px"
                           priority={index < 3}
-                          className="object-contain p-3"
+                          className={
+                            isLogo ? "object-contain p-3" : "object-cover"
+                          }
                         />
                       </div>
                     </>

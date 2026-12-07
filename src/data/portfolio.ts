@@ -119,7 +119,7 @@ export interface ProjectItem {
   github: string;
   liveUrl: string;
   image: string;
-  imageType: "logo" | "screenshot";
+  imageType: "logo" | "square" | "screenshot";
 }
 
 export const projects: ProjectItem[] = [
@@ -236,7 +236,7 @@ export const projects: ProjectItem[] = [
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_calculator.png",
-    imageType: "screenshot",
+    imageType: "square",
   },
   {
     id: 6,
@@ -259,7 +259,7 @@ export const projects: ProjectItem[] = [
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_gestion_stagiaires.png",
-    imageType: "screenshot",
+    imageType: "square",
   },
 ];
 

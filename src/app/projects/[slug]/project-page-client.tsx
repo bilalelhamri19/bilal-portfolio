@@ -26,6 +26,8 @@ export function ProjectPageClient({ project }: { project: ProjectItem }) {
     currentIndex > 0 ? projects[currentIndex - 1] : projects[projects.length - 1];
   const nextProject =
     currentIndex < projects.length - 1 ? projects[currentIndex + 1] : projects[0];
+  const isCompactSquare =
+    project.imageType === "logo" || project.imageType === "square";
   const isLogo = project.imageType === "logo";
 
   return (
@@ -136,21 +138,28 @@ export function ProjectPageClient({ project }: { project: ProjectItem }) {
             <div
               className={cn(
                 "lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] border-t lg:border-t-0 lg:border-l border-border overflow-hidden flex items-center justify-center",
-                isLogo
+                isCompactSquare
                   ? "bg-gradient-to-br from-primary/10 via-surface-elevated to-secondary/10 p-8 sm:p-10"
                   : "bg-surface-elevated p-4 sm:p-6"
               )}
             >
               <div className="absolute inset-0 bg-grid-pattern bg-[size:32px_32px] opacity-30 pointer-events-none" />
-              {isLogo ? (
-                <div className="relative z-10 w-full max-w-[260px] aspect-square rounded-2xl bg-white p-6 shadow-xl border border-black/5 flex items-center justify-center">
+              {isCompactSquare ? (
+                <div
+                  className={cn(
+                    "relative z-10 w-full max-w-[260px] aspect-square rounded-2xl overflow-hidden shadow-xl flex items-center justify-center",
+                    isLogo
+                      ? "bg-white p-6 border border-black/5"
+                      : "bg-surface border border-border"
+                  )}
+                >
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
                     priority
                     sizes="(max-width: 1024px) 260px, 260px"
-                    className="object-contain p-5"
+                    className={isLogo ? "object-contain p-5" : "object-cover"}
                   />
                 </div>
               ) : (

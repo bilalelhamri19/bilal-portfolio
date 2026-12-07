@@ -28,7 +28,8 @@ const fontMono = JetBrains_Mono({
   display: "swap",
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bilalelhamri.dev";
+const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://bilalelhamri.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
