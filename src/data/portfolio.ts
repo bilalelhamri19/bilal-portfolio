@@ -213,7 +213,7 @@ export const projects: ProjectItem[] = [
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_ila_al_jannah.png",
-    imageType: "screenshot",
+    imageType: "logo",
   },
   {
     id: 5,
