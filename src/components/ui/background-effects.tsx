@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
 
 export default function BackgroundEffects() {
   const [mounted, setMounted] = React.useState(false);
@@ -17,43 +16,21 @@ export default function BackgroundEffects() {
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       aria-hidden
     >
-      <div className="absolute top-0 left-0 w-full h-full">
-        <motion.div
-          animate={{
-            y: [0, -30, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-[15%] -left-[10%] w-[600px] h-[600px] rounded-full bg-primary/[0.08] blur-[120px]"
-        />
-        <motion.div
-          animate={{
-            y: [0, 40, 0],
-          }}
-          transition={{
-            duration: 16,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2,
-          }}
-          className="absolute top-[40%] -right-[10%] w-[700px] h-[700px] rounded-full bg-accent/[0.08] blur-[140px]"
-        />
-        <motion.div
-          animate={{
-            y: [0, 20, 0],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 4,
-          }}
-          className="absolute bottom-[10%] left-[20%] w-[500px] h-[500px] rounded-full bg-secondary/[0.06] blur-[120px]"
-        />
-      </div>
+      <div className="absolute inset-0 bg-grid-pattern bg-[size:64px_64px] opacity-40 mask-fade-b" />
+      <div
+        className="absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full blur-[130px] opacity-25 dark:opacity-15"
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--primary-color)) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        className="absolute top-1/3 -right-24 h-[460px] w-[460px] rounded-full blur-[140px] opacity-20 dark:opacity-10"
+        style={{
+          background:
+            "radial-gradient(circle, rgb(var(--secondary-color)) 0%, transparent 70%)",
+        }}
+      />
     </div>
   );
 }

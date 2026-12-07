@@ -12,11 +12,12 @@ export const personalInfo = {
   email: "bilalelhamri2006@gmail.com",
   phone: "0693885599",
   location: "Larache, Maroc",
+  drivingLicense: "Permis B",
   github: "https://github.com/bilalelhamri19",
   linkedin: "https://linkedin.com/in/bilal-elhamri1",
   twitter: "",
   website: "",
-  avatar: "", 
+  avatar: "",
   summary:
     "Développeur Full Stack récemment diplômé en Développement Digital, passionné par le développement web et les nouvelles technologies. Sérieux, motivé et autonome, je suis à la recherche d'une opportunité pour développer mes compétences, contribuer à des projets concrets et évoluer professionnellement.",
 };
@@ -73,7 +74,7 @@ export const experiences = [
     startDate: "2026-04",
     endDate: "2026-05",
     description:
-      "Stage ou mission en tant que Développeur Full-Stack au sein de la Commune de Larache.",
+      "Stage pratique en tant que Développeur Full-Stack au sein de la Commune de Larache.",
     achievements: [
       "Analyse, conception et réalisation de l'application web e-RH Larache.",
     ],
@@ -103,14 +104,39 @@ export const experiences = [
   },
 ];
 
-export const projects = [
+export interface ProjectItem {
+  id: number;
+  title: string;
+  slug: string;
+  category: string;
+  overview: string;
+  objectives: string;
+  features: string[];
+  technologies: string[];
+  role: string;
+  startDate: string;
+  endDate: string;
+  github: string;
+  liveUrl: string;
+  image: string;
+  imageType: "logo" | "screenshot";
+}
+
+export const projects: ProjectItem[] = [
   {
     id: 1,
     title: "Tawassol",
     slug: "tawassol",
-    overview: "Application web Tawassol.",
-    objectives: "Analyse, conception et réalisation de l'application web Tawassol.",
-    features: ["Analyse et conception", "Développement complet de l'application"],
+    category: "Application Web",
+    overview:
+      "Application web de communication et de mise en relation conçue de bout en bout, de l'analyse fonctionnelle à l'implémentation.",
+    objectives:
+      "Analyser les besoins, modéliser l'architecture de données et réaliser l'application web Tawassol avec une interface claire et fluide.",
+    features: [
+      "Analyse fonctionnelle et modélisation de la base de données MySQL",
+      "Développement back-end en PHP et interactions dynamiques en JavaScript",
+      "Interface responsive adaptée aux écrans desktop et mobile",
+    ],
     technologies: ["PHP", "JavaScript", "HTML5", "CSS3", "MySQL"],
     role: "Développeur Web",
     startDate: "",
@@ -118,14 +144,22 @@ export const projects = [
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_tawassol.png",
+    imageType: "logo",
   },
   {
     id: 2,
     title: "Coding Life",
     slug: "coding-life",
-    overview: "Site web Coding Life.",
-    objectives: "Conception et réalisation du site web Coding Life.",
-    features: ["Interface utilisateur moderne", "Design responsive"],
+    category: "Site Web",
+    overview:
+      "Site web dédié à l'univers du développement et de la programmation, pensé avec une interface moderne et structurée.",
+    objectives:
+      "Concevoir et réaliser le site web Coding Life avec une mise en page responsive et des interactions front-end soignées.",
+    features: [
+      "Interface utilisateur moderne et navigation structurée",
+      "Design entièrement responsive en HTML5 et CSS3",
+      "Animations et interactivité en JavaScript vanilla",
+    ],
     technologies: ["HTML5", "CSS3", "JavaScript"],
     role: "Développeur Web",
     startDate: "",
@@ -133,14 +167,22 @@ export const projects = [
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_coding_life.png",
+    imageType: "logo",
   },
   {
     id: 3,
     title: "Hotel Manager",
     slug: "hotel-manager",
-    overview: "Application web pour la gestion hôtelière.",
-    objectives: "Conception et développement de l'application web Hotel Manager.",
-    features: ["Gestion des réservations", "Gestion des chambres"],
+    category: "Gestion Hôtelière",
+    overview:
+      "Application web de gestion hôtelière permettant de centraliser le suivi des chambres, des clients et des réservations.",
+    objectives:
+      "Concevoir et développer l'application web Hotel Manager pour simplifier l'organisation des réservations et l'exploitation quotidienne.",
+    features: [
+      "Gestion complète des réservations et disponibilités",
+      "Administration du catalogue des chambres et tarifs",
+      "Persistance relationnelle sécurisée sous PHP et MySQL",
+    ],
     technologies: ["PHP", "MySQL", "JavaScript"],
     role: "Développeur Web",
     startDate: "",
@@ -148,14 +190,22 @@ export const projects = [
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_hotel_manager.png",
+    imageType: "logo",
   },
   {
     id: 4,
     title: "Ila Al-Jannah",
     slug: "ila-al-jannah",
-    overview: "Plateforme web Ila Al-Jannah.",
-    objectives: "Conception et réalisation de la plateforme web Ila Al-Jannah.",
-    features: ["Plateforme interactive et accessible"],
+    category: "Plateforme Web",
+    overview:
+      "Plateforme web interactive et accessible regroupant lecture du Coran, Adhkar quotidiens, horaires de prière, boussole Qibla et suivi spirituel.",
+    objectives:
+      "Concevoir et réaliser une plateforme web complète, claire et accessible pour accompagner les utilisateurs au quotidien.",
+    features: [
+      "Lecture du Coran, Adhkar quotidiens, Noms d'Allah et compteur Tasbeeh",
+      "Affichage des horaires de prière, boussole Qibla et rappel quotidien",
+      "Interface bilingue claire avec défis quotidiens et parcours d'apprentissage",
+    ],
     technologies: ["HTML5", "CSS3", "JavaScript", "PHP"],
     role: "Développeur Web",
     startDate: "",
@@ -163,29 +213,45 @@ export const projects = [
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_ila_al_jannah.png",
+    imageType: "screenshot",
   },
   {
     id: 5,
     title: "Calculatrice Scientifique",
     slug: "calculatrice-scientifique",
-    overview: "Application de calculatrice scientifique performante.",
-    objectives: "Réalisation d'une application de calculatrice scientifique.",
-    features: ["Fonctions mathématiques avancées", "Interface intuitive"],
-    technologies: ["PHP", "CSS"],
+    category: "Outil Web",
+    overview:
+      "Application web de calculatrice scientifique offrant les fonctions mathématiques essentielles dans une interface claire et réactive.",
+    objectives:
+      "Réaliser une calculatrice scientifique précise côté serveur et front-end avec gestion des expressions et affichage lisible.",
+    features: [
+      "Opérations trigonométriques, logarithmiques, puissances et racines",
+      "Basculement des modes d'angles et touches d'effacement rapide",
+      "Interface ergonomique inspirée d'un affichage numérique haute lisibilité",
+    ],
+    technologies: ["PHP", "CSS3"],
     role: "Développeur",
     startDate: "",
     endDate: "",
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_calculator.png",
+    imageType: "screenshot",
   },
   {
     id: 6,
     title: "Gestion des Stagiaires",
     slug: "gestion-stagiaires",
-    overview: "Application pour la gestion des stagiaires.",
-    objectives: "Réalisation d'une application pour la gestion et le suivi des stagiaires.",
-    features: ["Suivi des stagiaires", "Gestion des profils"],
+    category: "Tableau de Bord RH",
+    overview:
+      "Application web dédiée à la gestion, au suivi administratif et à l'encadrement des stagiaires au sein d'une organisation.",
+    objectives:
+      "Réaliser un outil centralisé facilitant le suivi des stagiaires, des candidatures et des dossiers sous PHP, Bootstrap et MySQL.",
+    features: [
+      "Tableau de bord de suivi des stagiaires actifs et des dossiers",
+      "Gestion complète des profils, affectations et encadrements",
+      "Interface responsive construite avec Bootstrap et base MySQL",
+    ],
     technologies: ["PHP", "Bootstrap", "MySQL"],
     role: "Développeur",
     startDate: "",
@@ -193,6 +259,7 @@ export const projects = [
     github: "https://github.com/bilalelhamri19",
     liveUrl: "",
     image: "/project_gestion_stagiaires.png",
+    imageType: "screenshot",
   },
 ];
 

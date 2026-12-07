@@ -9,6 +9,8 @@ interface SectionProps extends React.HTMLAttributes<HTMLDivElement> {
   title: string;
   eyebrow?: string;
   description?: string;
+  indexNumber?: string;
+  align?: "left" | "center";
   children: React.ReactNode;
   className?: string;
 }
@@ -18,49 +20,63 @@ export function Section({
   title,
   eyebrow,
   description,
+  indexNumber,
+  align = "left",
   children,
   className,
   ...props
 }: SectionProps) {
   const headerRef = React.useRef<HTMLDivElement>(null);
-  const inView = useInView(headerRef, { once: true, margin: "-100px" });
+  const inView = useInView(headerRef, { once: true, margin: "-80px" });
 
   return (
     <section
       id={id}
       className={cn(
-        "relative scroll-mt-20 py-16 sm:py-24 lg:py-32",
+        "relative scroll-mt-24 py-16 sm:py-24 lg:py-28",
         className
       )}
       {...props}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div ref={headerRef} className="mb-10 sm:mb-16 lg:mb-20 text-center max-w-3xl mx-auto">
+        <div
+          ref={headerRef}
+          className={cn(
+            "mb-10 sm:mb-14 max-w-3xl",
+            align === "center" ? "mx-auto text-center" : "text-left"
+          )}
+        >
           {eyebrow && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-primary text-sm font-medium mb-4"
+              transition={{ duration: 0.4 }}
+              className={cn(
+                "inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/25 bg-primary/10 text-primary text-xs font-mono uppercase tracking-wider mb-4",
+                align === "center" && "mx-auto"
+              )}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              {eyebrow}
+              {indexNumber && (
+                <span className="font-bold opacity-80">{indexNumber}</span>
+              )}
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <span>{eyebrow}</span>
             </motion.div>
           )}
           <motion.h2
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl sm:text-5xl md:text-6xl font-display font-black tracking-tight"
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight text-foreground"
           >
-            <span className="gradient-text">{title}</span>
+            {title}
           </motion.h2>
           {description && (
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-6 text-base sm:text-lg text-muted leading-relaxed"
+              transition={{ duration: 0.5, delay: 0.14 }}
+              className="mt-4 text-base sm:text-lg text-muted leading-relaxed"
             >
               {description}
             </motion.p>
@@ -88,8 +104,10 @@ export function SectionCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-white/10 p-6 sm:p-8 card-hover",
-        glass ? "bg-white/5 backdrop-blur-xl" : "bg-card",
+        "rounded-2xl border border-border p-6 sm:p-8 transition-all duration-300",
+        glass
+          ? "bg-surface/85 backdrop-blur-xl hover:border-primary/35 hover:shadow-[0_16px_40px_-18px_rgb(var(--primary-color)/0.25)]"
+          : "bg-surface",
         className
       )}
       {...props}

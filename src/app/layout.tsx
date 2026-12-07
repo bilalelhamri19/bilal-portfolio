@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
+import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import SmoothScroll from "@/components/providers/smooth-scroll";
 import PageTransition from "@/components/providers/page-transition";
-
-import CustomCursor from "@/components/ui/custom-cursor";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
-import CommandPalette from "@/components/ui/command-palette";
+import Analytics from "@/lib/analytics";
 import { personalInfo, projects } from "@/data/portfolio";
 import "./globals.css";
 
@@ -30,7 +28,7 @@ const fontMono = JetBrains_Mono({
   display: "swap",
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bilal.dev";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bilalelhamri.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -41,43 +39,36 @@ export const metadata: Metadata = {
   description: personalInfo.summary,
   keywords: [
     personalInfo.name,
+    "Développeur Full-Stack",
     "Full Stack Developer",
     "Portfolio",
-    "Next.js",
+    "PHP",
+    "JavaScript",
+    "MySQL",
     "React",
-    "TypeScript",
-    "Web Development",
-    "Software Engineer",
+    "Next.js",
+    "Larache",
+    "Maroc",
   ],
   authors: [
     {
       name: personalInfo.name,
-      url: personalInfo.website,
+      url: personalInfo.github,
     },
   ],
   creator: personalInfo.name,
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "fr_FR",
     url: baseUrl,
     title: `${personalInfo.name} | ${personalInfo.title}`,
     description: personalInfo.summary,
-    siteName: `${personalInfo.name} Portfolio`,
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: `${personalInfo.name} - ${personalInfo.title}`,
-      },
-    ],
+    siteName: `${personalInfo.name} — Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
     title: `${personalInfo.name} | ${personalInfo.title}`,
     description: personalInfo.summary,
-    images: ["/og.png"],
-    creator: "@bilal",
   },
   robots: {
     index: true,
@@ -90,12 +81,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
-  },
-  manifest: "/site.webmanifest",
+  manifest: "/manifest.webmanifest",
   alternates: {
     canonical: baseUrl,
   },
@@ -104,8 +90,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#020617" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFA" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -117,6 +103,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const sameAs = [personalInfo.github, personalInfo.linkedin, personalInfo.twitter].filter(
+    Boolean
+  );
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -125,38 +115,37 @@ export default function RootLayout({
     email: personalInfo.email,
     telephone: personalInfo.phone,
     address: personalInfo.location,
-    url: personalInfo.website,
-    sameAs: [
-      personalInfo.github,
-      personalInfo.linkedin,
-      personalInfo.twitter,
-    ],
+    url: baseUrl,
+    sameAs,
     knowsAbout: projects.map((p) => p.title),
   };
 
   return (
     <html
-      lang="en"
+      lang="fr"
       suppressHydrationWarning
       className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable}`}
     >
-      <head>
-        <Script
+      <body className="relative min-h-screen bg-background text-foreground overflow-x-clip">
+        <script
           id="ld-json"
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-      </head>
-      <body className="relative min-h-screen bg-bgdark text-white overflow-x-hidden">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-
-          <CustomCursor />
+          <Analytics />
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              className:
+                "!bg-surface !border !border-border !text-foreground !shadow-xl !backdrop-blur-xl",
+            }}
+          />
           <SmoothScroll>
             <PageTransition>
               <div className="relative flex min-h-screen flex-col">
@@ -166,7 +155,6 @@ export default function RootLayout({
               </div>
             </PageTransition>
           </SmoothScroll>
-          <CommandPalette />
         </ThemeProvider>
       </body>
     </html>

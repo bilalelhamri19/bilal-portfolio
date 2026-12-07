@@ -3,49 +3,32 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217 83% 53%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+  :root,
+  .dark {
+    --bg-color: 9 9 11;
+    --fg-color: 250 250 250;
+    --surface-color: 17 17 20;
+    --surface-elevated: 24 24 27;
+    --muted-color: 161 161 170;
+    --border-color: 39 39 42;
+    --primary-color: 16 185 129;
+    --secondary-color: 6 182 212;
+    --accent-color: 245 158 11;
+    --grid-color: 255 255 255;
     --radius: 0.75rem;
   }
 
   .light {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --bg-color: 250 250 250;
+    --fg-color: 9 9 11;
+    --surface-color: 255 255 255;
+    --surface-elevated: 244 244 245;
+    --muted-color: 82 82 91;
+    --border-color: 228 228 231;
+    --primary-color: 5 150 105;
+    --secondary-color: 8 145 178;
+    --accent-color: 217 119 6;
+    --grid-color: 9 9 11;
   }
 
   * {
@@ -57,12 +40,12 @@
   }
 
   body {
-    @apply bg-bgdark text-foreground font-sans antialiased overflow-x-hidden;
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden transition-colors duration-300;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
-    @apply bg-primary/30 text-white;
+    @apply bg-primary/25 text-foreground;
   }
 
   ::-webkit-scrollbar {
@@ -71,63 +54,37 @@
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-bgdark;
+    @apply bg-background;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-primary/40 rounded-full hover:bg-primary/60 transition-colors;
+    @apply bg-border rounded-full hover:bg-primary/60 transition-colors;
   }
 }
 
 @layer components {
-  .glass {
-    @apply backdrop-blur-xl bg-white/5 border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  .bento-card {
+    @apply rounded-2xl border border-border bg-surface/80 backdrop-blur-xl transition-all duration-300;
   }
 
-  .glass-dark {
-    @apply backdrop-blur-xl bg-bgdark/70 border border-white/10;
+  .bento-card-hover {
+    @apply bento-card hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-16px_rgb(var(--primary-color)/0.22)];
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-x;
-  }
-
-  .gradient-border {
-    position: relative;
-    background: linear-gradient(#0F172A, #0F172A) padding-box,
-      linear-gradient(135deg, #2563EB40, #38BDF840, #8B5CF640) border-box;
-    border: 1px solid transparent;
+    @apply bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-x;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-medium transition-all duration-300 hover:bg-primary/90 hover:shadow-[0_0_30px_rgba(37,99,235,0.5)] hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-bgdark;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold transition-all duration-200 hover:brightness-110 hover:shadow-[0_8px_28px_-6px_rgb(var(--primary-color)/0.55)] hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/10 bg-white/5 text-white font-medium transition-all duration-300 hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-white/20 focus:ring-offset-2 focus:ring-offset-bgdark;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-border bg-surface text-foreground font-medium transition-all duration-200 hover:border-primary/40 hover:bg-surface-elevated hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2 focus:ring-offset-background;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary/30 text-primary font-medium transition-all duration-300 hover:bg-primary/10 hover:border-primary/50 hover:-translate-y-0.5 active:translate-y-0;
-  }
-
-  .card-hover {
-    @apply transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.3)];
-  }
-
-  .noise::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .reveal-text > * {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(100%);
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-primary/40 text-primary font-medium transition-all duration-200 hover:bg-primary/10 hover:border-primary hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .text-balance {
@@ -135,42 +92,7 @@
   }
 
   .mask-fade-b {
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  }
-}
-
-@layer utilities {
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-
-  .preserve-3d {
-    transform-style: preserve-3d;
-  }
-
-  .animate-blob {
-    animation: blob 7s infinite;
-  }
-
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
-
-  .animation-delay-4000 {
-    animation-delay: 4s;
-  }
-}
-
-@keyframes blob {
-  0%,
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
   }
 }
 

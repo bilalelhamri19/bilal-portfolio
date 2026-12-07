@@ -2,23 +2,23 @@ import { MetadataRoute } from "next";
 import { projects } from "@/data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bilal.dev";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bilalelhamri.dev";
   const now = new Date();
 
-  const routes = ["", "/#about", "/#experience", "/#projects", "/#skills", "/#education", "/#contact"].map(
-    (route) => ({
-      url: `${baseUrl}${route}`,
+  const routes = [
+    {
+      url: baseUrl,
       lastModified: now,
       changeFrequency: "monthly" as const,
-      priority: route === "" ? 1 : 0.8,
-    })
-  );
+      priority: 1,
+    },
+  ];
 
   const projectRoutes = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
-    priority: 0.7,
+    priority: 0.8,
   }));
 
   return [...routes, ...projectRoutes];

@@ -1,23 +1,37 @@
 "use client";
 
 import * as React from "react";
-import {
-  Command as CommandPrimitive,
-  useCommandState,
-} from "cmdk";
+import { usePathname, useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
+import { Command as CommandPrimitive } from "cmdk";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogOverlay,
+  DialogPortal,
   DialogTitle,
 } from "@radix-ui/react-dialog";
-import { Search, Home, User, Briefcase, FolderKanban, Code2, GraduationCap, Mail, ArrowRight, FileDown, ExternalLink } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  Search,
+  Home,
+  User,
+  Briefcase,
+  FolderKanban,
+  Code2,
+  GraduationCap,
+  Mail,
+  ArrowRight,
+  FileDown,
+  ExternalLink,
+  Layers,
+  SunMoon,
+} from "lucide-react";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { navLinks, personalInfo } from "@/data/portfolio";
+import { navLinks, personalInfo, projects } from "@/data/portfolio";
 
 const Command = CommandPrimitive as unknown as typeof CommandPrimitive & {
-  Dialog: typeof CommandPrimitive.Dialog;
   Input: typeof CommandPrimitive.Input;
   List: typeof CommandPrimitive.List;
   Empty: typeof CommandPrimitive.Empty;
@@ -27,13 +41,13 @@ const Command = CommandPrimitive as unknown as typeof CommandPrimitive & {
 };
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Home,
-  About: User,
-  Experience: Briefcase,
-  Projects: FolderKanban,
-  Skills: Code2,
-  Education: GraduationCap,
-  Contact: Mail,
+  "#home": Home,
+  "#about": User,
+  "#experience": Briefcase,
+  "#projects": FolderKanban,
+  "#skills": Code2,
+  "#education": GraduationCap,
+  "#contact": Mail,
 };
 
 interface CommandPaletteProps {
@@ -42,14 +56,17 @@ interface CommandPaletteProps {
 
 export default function CommandPalette({ className }: CommandPaletteProps) {
   const [open, setOpen] = React.useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const { resolvedTheme, setTheme } = useTheme();
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (
-        (e.key === "k" && (e.metaKey || e.ctrlKey)) ||
+        (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) ||
         (e.key === "/" &&
-          !["INPUT", "TEXTAREA"].includes(
-            (e.target as HTMLElement).tagName
+          !["INPUT", "TEXTAREA", "SELECT"].includes(
+            (e.target as HTMLElement)?.tagName || ""
           ))
       ) {
         e.preventDefault();
@@ -66,175 +83,229 @@ export default function CommandPalette({ className }: CommandPaletteProps) {
     command();
   }, []);
 
+  const navigateToSection = (href: string) => {
+    if (pathname === "/") {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push(`/${href}`);
+    }
+  };
+
   return (
     <>
       <button
+        type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-200 text-sm text-muted",
+          "flex items-center justify-center sm:justify-start gap-2 w-10 h-10 sm:w-auto sm:h-10 sm:px-3 rounded-xl border border-border bg-surface hover:bg-surface-elevated hover:border-primary/40 transition-all duration-200 text-sm text-muted hover:text-foreground",
           className
         )}
+        aria-label="Ouvrir la palette de commandes"
+        title="Rechercher (Ctrl+K)"
       >
-        <Search className="w-4 h-4" />
-        <span>Search...</span>
-        <kbd className="ml-auto hidden lg:inline-flex h-5 items-center gap-1 rounded-md border border-white/10 bg-white/5 px-1.5 text-[10px] font-medium text-muted">
-          <span className="text-xs">⌘</span>K
+        <Search className="w-4 h-4 shrink-0" />
+        <span className="hidden md:inline">Rechercher...</span>
+        <kbd className="ml-1 hidden lg:inline-flex h-5 items-center gap-1 rounded-md border border-border bg-surface-elevated px-1.5 text-[10px] font-mono font-medium text-muted">
+          Ctrl K
         </kbd>
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className="fixed left-[50%] top-[18%] z-[100] w-full max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 bg-bgdark/95 p-0 shadow-2xl backdrop-blur-xl outline-none sm:top-[22%]">
-              <motion.div
-                initial={{ opacity: 0, y: -20, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-              >
-                <div className="sr-only">
-                  <DialogTitle>Command Palette</DialogTitle>
-                  <DialogDescription>
-                    Search and navigate the portfolio
-                  </DialogDescription>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogPortal>
+          <DialogOverlay className="fixed inset-0 z-[99] bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+          <DialogContent className="fixed left-[50%] top-[12%] z-[100] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-surface/95 p-0 shadow-2xl backdrop-blur-xl outline-none sm:top-[18%]">
+            <motion.div
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+            >
+              <div className="sr-only">
+                <DialogTitle>Palette de commandes</DialogTitle>
+                <DialogDescription>
+                  Rechercher et naviguer dans le portfolio
+                </DialogDescription>
+              </div>
+              <Command className="w-full">
+                <div className="flex items-center border-b border-border px-4">
+                  <Search className="mr-2.5 h-4 w-4 shrink-0 text-muted" />
+                  <Command.Input
+                    autoFocus
+                    placeholder="Tapez une commande, section ou projet..."
+                    className="flex h-12 py-3 w-full rounded-md bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                  />
+                  <kbd className="hidden sm:inline-flex h-5 items-center rounded border border-border bg-surface-elevated px-1.5 text-[10px] font-mono text-muted">
+                    Esc
+                  </kbd>
                 </div>
-                <Command className="w-full">
-                  <div className="flex items-center border-b border-white/10 px-4">
-                    <Search className="mr-2 h-5 w-5 shrink-0 text-muted" />
-                    <Command.Input
-                      placeholder="Type a command or search..."
-                      className="flex h-14 w-full rounded-md bg-transparent text-base text-white placeholder:text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                    />
-                  </div>
-                  <Command.List className="max-h-[400px] overflow-y-auto p-2">
-                    <Command.Empty className="flex h-24 items-center justify-center text-sm text-muted">
-                      No results found.
-                    </Command.Empty>
+                <Command.List className="max-h-[400px] overflow-y-auto p-2">
+                  <Command.Empty className="flex h-24 items-center justify-center text-sm text-muted">
+                    Aucun résultat trouvé.
+                  </Command.Empty>
 
-                    <Command.Group
-                      heading="Navigation"
-                      className="px-2 py-2 text-xs font-semibold uppercase tracking-wider text-muted"
-                    >
-                      {navLinks.map((link) => {
-                        const Icon =
-                          iconMap[link.name] || iconMap.Home;
-                        return (
-                          <Command.Item
-                            key={link.name}
-                            value={link.name}
-                            onSelect={() => {
-                              runCommand(() => {
-                                document
-                                  .querySelector(link.href)
-                                  ?.scrollIntoView({
-                                    behavior: "smooth",
-                                  });
-                              });
-                            }}
-                            className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white data-[selected=true]:bg-white/10"
-                          >
-                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary group-data-[selected=true]:bg-primary/20">
-                              <Icon className="h-4 w-4" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="font-medium">
-                                {link.name}
-                              </div>
-                              <div className="text-xs text-muted truncate">
-                                Go to {link.name.toLowerCase()} section
-                              </div>
-                            </div>
-                            <ArrowRight className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100 group-data-[selected=true]:translate-x-0.5" />
-                          </Command.Item>
-                        );
-                      })}
-                    </Command.Group>
-
-                    <Command.Separator className="my-2 h-px bg-white/10" />
-
-                    <Command.Group
-                      heading="Actions"
-                      className="px-2 py-2 text-xs font-semibold uppercase tracking-wider text-muted"
-                    >
-                      <Command.Item
-                        value="Download CV"
-                        onSelect={() => {
-                          runCommand(() => {
-                            const link = document.createElement("a");
-                            link.href = "/cv.pdf";
-                            link.download = "CV.pdf";
-                            link.click();
-                          });
-                        }}
-                        className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white data-[selected=true]:bg-white/10"
-                      >
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 text-accent group-data-[selected=true]:bg-accent/20">
-                          <FileDown className="h-4 w-4" />
-                        </div>
-                        <div className="flex-1">
-                          <div className="font-medium">Download CV</div>
-                          <div className="text-xs text-muted">
-                            Save a copy of my resume
+                  <Command.Group
+                    heading="Navigation"
+                    className="px-2 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-muted"
+                  >
+                    {navLinks.map((link) => {
+                      const Icon = iconMap[link.href] || Home;
+                      return (
+                        <Command.Item
+                          key={link.name}
+                          value={`${link.name} ${link.href}`}
+                          onSelect={() => {
+                            runCommand(() => navigateToSection(link.href));
+                          }}
+                          className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground data-[selected=true]:bg-surface-elevated"
+                        >
+                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary group-data-[selected=true]:bg-primary/20">
+                            <Icon className="h-4 w-4" />
                           </div>
-                        </div>
-                        <ArrowRight className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100 group-data-[selected=true]:translate-x-0.5" />
-                      </Command.Item>
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium">{link.name}</div>
+                            <div className="text-xs text-muted truncate">
+                              Aller à la section {link.name}
+                            </div>
+                          </div>
+                          <ArrowRight className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100 group-data-[selected=true]:translate-x-0.5" />
+                        </Command.Item>
+                      );
+                    })}
+                  </Command.Group>
 
+                  <Command.Separator className="my-2 h-px bg-border" />
+
+                  <Command.Group
+                    heading="Projets"
+                    className="px-2 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-muted"
+                  >
+                    {projects.map((project) => (
                       <Command.Item
-                        value="Send Email"
+                        key={project.id}
+                        value={`${project.title} ${project.category} ${project.technologies.join(" ")}`}
                         onSelect={() => {
-                          runCommand(() => {
-                            window.location.href = `mailto:${personalInfo.email}`;
-                          });
+                          runCommand(() =>
+                            router.push(`/projects/${project.slug}`)
+                          );
                         }}
-                        className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white data-[selected=true]:bg-white/10"
+                        className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground data-[selected=true]:bg-surface-elevated"
                       >
                         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary/10 text-secondary group-data-[selected=true]:bg-secondary/20">
-                          <Mail className="h-4 w-4" />
+                          <Layers className="h-4 w-4" />
                         </div>
-                        <div className="flex-1">
-                          <div className="font-medium">Send Email</div>
-                          <div className="text-xs text-muted">
-                            {personalInfo.email}
+                        <div className="flex-1 min-w-0">
+                          <div className="font-medium">{project.title}</div>
+                          <div className="text-xs text-muted truncate">
+                            {project.technologies.join(" · ")}
                           </div>
                         </div>
-                        <ExternalLink className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100" />
+                        <ArrowRight className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100" />
                       </Command.Item>
+                    ))}
+                  </Command.Group>
 
-                      <Command.Item
-                        value="View GitHub"
-                        onSelect={() => {
-                          runCommand(() => {
-                            window.open(personalInfo.github, "_blank");
-                          });
-                        }}
-                        className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white data-[selected=true]:bg-white/10"
-                      >
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 group-data-[selected=true]:bg-white/15">
-                          <svg
-                            viewBox="0 0 24 24"
-                            className="h-4 w-4"
-                            fill="currentColor"
-                          >
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                          </svg>
+                  <Command.Separator className="my-2 h-px bg-border" />
+
+                  <Command.Group
+                    heading="Actions rapides"
+                    className="px-2 py-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-muted"
+                  >
+                    <Command.Item
+                      value="Changer le thème mode clair sombre theme toggle"
+                      onSelect={() => {
+                        runCommand(() => {
+                          setTheme(resolvedTheme === "dark" ? "light" : "dark");
+                        });
+                      }}
+                      className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground data-[selected=true]:bg-surface-elevated"
+                    >
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                        <SunMoon className="h-4 w-4" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium">Changer de thème</div>
+                        <div className="text-xs text-muted">
+                          Basculer entre mode clair et mode sombre
                         </div>
-                        <div className="flex-1">
-                          <div className="font-medium">View GitHub</div>
-                          <div className="text-xs text-muted">
-                            Open GitHub profile in new tab
-                          </div>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100" />
+                    </Command.Item>
+
+                    <Command.Item
+                      value="Télécharger le CV Download CV PDF"
+                      onSelect={() => {
+                        runCommand(() => {
+                          const link = document.createElement("a");
+                          link.href = "/cv.pdf";
+                          link.download = `${personalInfo.name}-CV.pdf`;
+                          link.click();
+                        });
+                      }}
+                      className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground data-[selected=true]:bg-surface-elevated"
+                    >
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <FileDown className="h-4 w-4" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium">Télécharger le CV</div>
+                        <div className="text-xs text-muted">
+                          Enregistrer une copie PDF
                         </div>
-                        <ExternalLink className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100" />
-                      </Command.Item>
-                    </Command.Group>
-                  </Command.List>
-                </Command>
-              </motion.div>
-            </DialogContent>
-          </Dialog>
-        )}
-      </AnimatePresence>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100" />
+                    </Command.Item>
+
+                    <Command.Item
+                      value="Envoyer un Email Send Email"
+                      onSelect={() => {
+                        runCommand(() => {
+                          window.location.href = `mailto:${personalInfo.email}`;
+                        });
+                      }}
+                      className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground data-[selected=true]:bg-surface-elevated"
+                    >
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
+                        <Mail className="h-4 w-4" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium">Envoyer un email</div>
+                        <div className="text-xs text-muted">
+                          {personalInfo.email}
+                        </div>
+                      </div>
+                      <ExternalLink className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100" />
+                    </Command.Item>
+
+                    <Command.Item
+                      value="Voir GitHub Profile"
+                      onSelect={() => {
+                        runCommand(() => {
+                          window.open(
+                            personalInfo.github,
+                            "_blank",
+                            "noopener,noreferrer"
+                          );
+                        });
+                      }}
+                      className="group flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground data-[selected=true]:bg-surface-elevated"
+                    >
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-elevated text-foreground">
+                        <Code2 className="h-4 w-4" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium">Profil GitHub</div>
+                        <div className="text-xs text-muted">
+                          Ouvrir dans un nouvel onglet
+                        </div>
+                      </div>
+                      <ExternalLink className="h-4 w-4 text-muted opacity-0 transition-all group-data-[selected=true]:opacity-100" />
+                    </Command.Item>
+                  </Command.Group>
+                </Command.List>
+              </Command>
+            </motion.div>
+          </DialogContent>
+        </DialogPortal>
+      </Dialog>
     </>
   );
 }

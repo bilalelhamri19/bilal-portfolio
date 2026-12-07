@@ -2,288 +2,238 @@
 
 import * as React from "react";
 import { motion, useInView } from "framer-motion";
-import Image from "next/image";
 import {
   User,
   Rocket,
   Code2,
-  Heart,
   Award,
-  Zap,
+  Languages as LanguagesIcon,
+  GraduationCap,
   Target,
+  Heart,
   Lightbulb,
+  MapPin,
 } from "lucide-react";
 import { Section, SectionCard } from "@/components/ui/section-wrapper";
-import { personalInfo, experiences, projects, certifications } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
+import {
+  personalInfo,
+  projects,
+  certifications,
+  languages,
+} from "@/data/portfolio";
+import { cn, getInitials } from "@/lib/utils";
 
 const highlights = [
   {
-    icon: Award,
-    label: "Years Experience",
-    value: "5+",
-    color: "from-primary to-blue-400",
-  },
-  {
     icon: Code2,
-    label: "Projects Completed",
-    value: projects.length + "+",
-    color: "from-secondary to-cyan-400",
+    label: "Projets réalisés",
+    value: String(projects.length),
+    accent: "text-primary bg-primary/10 border-primary/25",
   },
   {
-    icon: Rocket,
-    label: "Happy Clients",
-    value: "30+",
-    color: "from-accent to-purple-400",
-  },
-  {
-    icon: Zap,
+    icon: Award,
     label: "Certifications",
-    value: certifications.length + "+",
-    color: "from-amber-500 to-orange-400",
+    value: String(certifications.length),
+    accent: "text-secondary bg-secondary/10 border-secondary/25",
+  },
+  {
+    icon: LanguagesIcon,
+    label: "Langues",
+    value: String(languages.length),
+    accent: "text-accent bg-accent/10 border-accent/25",
+  },
+  {
+    icon: GraduationCap,
+    label: "Formation",
+    value: "Bac +2",
+    accent: "text-primary bg-primary/10 border-primary/25",
   },
 ];
 
 const values = [
   {
     icon: Target,
-    title: "Goal-Oriented",
+    title: "Orienté Solutions",
     description:
-      "Every line of code serves a clear purpose. I align technical decisions with business objectives to deliver measurable impact.",
+      "Chaque fonctionnalité est pensée pour répondre à un besoin concret, avec une architecture claire et maintenable.",
   },
   {
     icon: Heart,
-    title: "Passionate Craft",
+    title: "Souci du Détail",
     description:
-      "I care deeply about the details. From pixel-perfect interfaces to clean architecture, I pour effort into creating products people love to use.",
+      "J'accorde une attention particulière à l'expérience utilisateur, à la réactivité et à la propreté du code.",
   },
   {
     icon: Lightbulb,
-    title: "Continuous Learning",
+    title: "Veille Continue",
     description:
-      "Technology never stands still. I invest daily in learning new tools, patterns, and approaches to stay at the cutting edge.",
+      "Curieux et motivé, je me forme continuellement aux nouveaux outils web, bases de données et solutions IA.",
   },
 ];
 
 export default function About() {
   const ref = React.useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
-  const yearsExperience = experiences.reduce((acc, exp) => {
-    const start = new Date(exp.startDate);
-    const end = exp.endDate ? new Date(exp.endDate) : new Date();
-    return acc + (end.getFullYear() - start.getFullYear());
-  }, 0);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <Section
       id="about"
-      eyebrow="Introduction"
-      title="About Me"
-      description="A passionate developer who transforms ideas into elegant, scalable, and performant digital experiences."
+      indexNumber="01"
+      eyebrow="Présentation"
+      title="À propos de moi"
+      description="Un développeur motivé qui transforme des besoins concrets en applications web fiables, modernes et faciles à utiliser."
     >
-      <div ref={ref} className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
+      <div ref={ref} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={inView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="lg:col-span-2"
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-5 space-y-6"
         >
-          <div className="relative sticky top-28">
-            <div className="relative aspect-square rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-primary/20 via-card to-accent/20 group">
-              <div className="absolute inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-20" />
-
-              <div className="absolute top-10 left-10 w-32 h-32 rounded-full bg-primary/30 blur-3xl animate-blob" />
-              <div
-                className="absolute bottom-10 right-10 w-32 h-32 rounded-full bg-accent/30 blur-3xl animate-blob animation-delay-2000"
-                aria-hidden
-              />
-
-              <div className="relative z-10 h-full flex flex-col items-center justify-center p-8">
-                <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-primary via-secondary to-accent flex items-center justify-center shadow-2xl shadow-primary/30 mb-6 group-hover:scale-105 transition-transform duration-500">
-                  <span className="text-6xl sm:text-7xl font-display font-black text-white">
-                    {personalInfo.name.charAt(0)}
-                  </span>
-                </div>
-
-                <h3 className="font-display font-bold text-2xl sm:text-3xl mb-2">
-                  {personalInfo.name}
-                </h3>
-                <p className="text-primary font-medium mb-6">
-                  {personalInfo.title}
-                </p>
-
-                <div className="flex flex-wrap justify-center gap-2">
-                  {["Clean Code", "Performance", "UX-First", "Scalable"].map(
-                    (tag, i) => (
-                      <motion.span
-                        key={tag}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={
-                          inView ? { opacity: 1, scale: 1 } : {}
-                        }
-                        transition={{ delay: 0.6 + i * 0.1 }}
-                        className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-muted"
-                      >
-                        {tag}
-                      </motion.span>
-                    )
-                  )}
-                </div>
+          <div className="bento-card p-6 sm:p-8">
+            <div className="flex flex-col items-center text-center">
+              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-xl shadow-primary/20 mb-5">
+                <span className="text-4xl sm:text-5xl font-display font-bold text-white">
+                  {getInitials(personalInfo.name)}
+                </span>
               </div>
 
-              <div className="absolute -top-1 -left-1 w-24 h-24 border-l-2 border-t-2 border-primary/40 rounded-tl-3xl" />
-              <div className="absolute -bottom-1 -right-1 w-24 h-24 border-r-2 border-b-2 border-accent/40 rounded-br-3xl" />
-            </div>
+              <h3 className="font-display font-bold text-2xl text-foreground">
+                {personalInfo.name}
+              </h3>
+              <p className="text-primary font-medium text-sm mt-1">
+                {personalInfo.title}
+              </p>
+              <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs text-muted font-mono mt-2 mb-6">
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-primary" />
+                  {personalInfo.location}
+                </span>
+                {personalInfo.drivingLicense && (
+                  <>
+                    <span className="text-border">·</span>
+                    <span>{personalInfo.drivingLicense}</span>
+                  </>
+                )}
+              </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
-              {highlights.map((h, i) => {
-                const Icon = h.icon;
-                return (
-                  <motion.div
-                    key={h.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={inView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.5 + i * 0.1 }}
-                    className="relative rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-4 overflow-hidden group"
-                  >
-                    <div
-                      className={cn(
-                        "absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity",
-                        h.color
-                      )}
-                    />
-                    <div
-                      className={cn(
-                        "w-10 h-10 rounded-xl bg-gradient-to-br flex items-center justify-center mb-3",
-                        h.color
-                      )}
+              <div className="flex flex-wrap justify-center gap-2">
+                {["Clean Code", "Full-Stack", "Merise & UML", "Responsive UI"].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full bg-surface-elevated border border-border text-xs font-medium text-muted"
                     >
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
-                    <div className="text-2xl sm:text-3xl font-display font-black mb-1">
-                      {h.value}
-                    </div>
-                    <div className="text-xs sm:text-sm text-muted">
-                      {h.label}
-                    </div>
-                  </motion.div>
-                );
-              })}
+                      {tag}
+                    </span>
+                  )
+                )}
+              </div>
             </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            {highlights.map((h, i) => {
+              const Icon = h.icon;
+              return (
+                <motion.div
+                  key={h.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.15 + i * 0.06 }}
+                  className="bento-card-hover p-4 sm:p-5"
+                >
+                  <div
+                    className={cn(
+                      "w-10 h-10 rounded-xl border flex items-center justify-center mb-3",
+                      h.accent
+                    )}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+                    {h.value}
+                  </div>
+                  <div className="text-xs text-muted mt-0.5">{h.label}</div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
 
-        <div className="lg:col-span-3 space-y-6">
+        <div className="lg:col-span-7 space-y-6">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
           >
             <SectionCard>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
-                  <User className="w-6 h-6 text-primary" />
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center">
+                  <User className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="font-display font-bold text-2xl">
-                  Who I Am
+                <h3 className="font-display font-bold text-xl text-foreground">
+                  Mon Parcours
                 </h3>
               </div>
-              <div className="space-y-4 text-muted leading-relaxed">
-                <p className="text-base sm:text-lg text-white/90 font-medium">
-                  I&apos;m a {personalInfo.title.toLowerCase()} with {yearsExperience}+
-                  years of experience building exceptional digital products
-                  that combine robust engineering with thoughtful design.
+              <div className="space-y-3.5 text-sm sm:text-base text-muted leading-relaxed">
+                <p className="text-foreground font-medium">
+                  Diplômé en Développement Digital option Web Full-Stack à l&apos;ISTA de Larache (2024–2026).
                 </p>
                 <p>
-                  My journey in software development began with a deep
-                  curiosity about how things work, and it has evolved into a
-                  passion for creating impactful solutions that shape how
-                  people interact with technology. I specialize in architecting
-                  full-stack systems that are not only performant and scalable
-                  but also a joy to use.
+                  Passionné par le développement web et la conception de bases de données, j&apos;ai acquis une solide base pratique en PHP, JavaScript, HTML5/CSS3, Bootstrap et MySQL, ainsi qu&apos;en modélisation (Merise, UML).
                 </p>
                 <p>
-                  Beyond writing code, I believe in lifting teams up through
-                  mentorship, knowledge sharing, and fostering a collaborative
-                  environment where everyone can do their best work.
+                  Lors de mon stage à la Commune de Larache, j&apos;ai conçu et développé l&apos;application web <span className="text-foreground font-medium">e-RH Larache</span>, ce qui m&apos;a permis d&apos;appliquer mes compétences sur un projet réel de gestion.
                 </p>
               </div>
             </SectionCard>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.18 }}
           >
             <SectionCard>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-secondary/10 border border-secondary/20 flex items-center justify-center">
-                  <Rocket className="w-6 h-6 text-secondary" />
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-secondary/10 border border-secondary/25 flex items-center justify-center">
+                  <Rocket className="w-5 h-5 text-secondary" />
                 </div>
-                <h3 className="font-display font-bold text-2xl">
-                  My Philosophy
+                <h3 className="font-display font-bold text-xl text-foreground">
+                  Ma Méthode de Travail
                 </h3>
               </div>
-              <div className="space-y-4 text-muted leading-relaxed">
-                <p className="text-base sm:text-lg text-white/90 font-medium">
-                  Great software is born at the intersection of engineering
-                  excellence and empathetic design.
-                </p>
-                <p>
-                  I approach every project with a few core principles in mind:
-                  write code that future-you will thank you for, obsess over
-                  the details that users never notice but always feel, and
-                  remember that behind every screen is a human being whose
-                  time and attention deserve respect.
-                </p>
-                <p>
-                  I believe in small, iterative steps toward a grand vision —
-                  and in the power of shipping early and often to learn,
-                  refine, and ultimately deliver something extraordinary.
-                </p>
-              </div>
+              <p className="text-sm sm:text-base text-muted leading-relaxed">
+                J&apos;aborde chaque projet étape par étape : analyse des besoins, modélisation des données (Merise / UML), développement back-end sécurisé et réalisation d&apos;interfaces soignées et adaptées à tous les écrans. Sérieux, autonome et à l&apos;écoute, je m&apos;intègre facilement au sein d&apos;une équipe.
+              </p>
             </SectionCard>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.5 }}
-          >
-            <h3 className="font-display font-bold text-2xl mb-6">
-              What Drives Me
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {values.map((v, i) => {
-                const Icon = v.icon;
-                return (
-                  <motion.div
-                    key={v.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={inView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.6 + i * 0.1 }}
-                    whileHover={{ y: -4 }}
-                    className="group relative rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-5 overflow-hidden transition-all duration-300 hover:border-white/20"
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/0 via-transparent to-accent/0 group-hover:from-primary/5 group-hover:to-accent/5 transition-all" />
-                    <div className="relative">
-                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                        <Icon className="w-5 h-5 text-primary" />
-                      </div>
-                      <h4 className="font-display font-semibold text-lg mb-2">
-                        {v.title}
-                      </h4>
-                      <p className="text-sm text-muted leading-relaxed">
-                        {v.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {values.map((v, i) => {
+              const Icon = v.icon;
+              return (
+                <motion.div
+                  key={v.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.24 + i * 0.06 }}
+                  className="bento-card-hover p-5"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center mb-3">
+                    <Icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <h4 className="font-display font-semibold text-base text-foreground mb-1.5">
+                    {v.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    {v.description}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </Section>
