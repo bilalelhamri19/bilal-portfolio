@@ -20,9 +20,7 @@ import { personalInfo, socialLinks, contactInfo } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-const WEB3FORMS_KEY =
-  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
-  "64a98da3-2e0c-470c-acf1-c5ccaa271759";
+const WEB3FORMS_KEY = "64a98da3-2e0c-470c-acf1-c5ccaa271759";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
