@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Monitor } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useMounted } from "@/hooks/use-mobile";
@@ -47,54 +47,5 @@ export function ThemeToggle({ className }: { className?: string }) {
         </motion.div>
       </AnimatePresence>
     </button>
-  );
-}
-
-export function ThemeSwitcher() {
-  const { theme, setTheme } = useTheme();
-  const mounted = useMounted();
-
-  const options = [
-    { value: "light", icon: Sun, label: "Clair" },
-    { value: "dark", icon: Moon, label: "Sombre" },
-    { value: "system", icon: Monitor, label: "Système" },
-  ];
-
-  return (
-    <div className="flex items-center gap-1 p-1 rounded-xl border border-border bg-surface">
-      {options.map(({ value, icon: Icon, label }) => {
-        const isActive = mounted && theme === value;
-        return (
-          <button
-            key={value}
-            type="button"
-            onClick={() => setTheme(value)}
-            className={cn(
-              "relative px-3 py-2 rounded-lg flex items-center gap-2 transition-all duration-200",
-              isActive
-                ? "text-foreground"
-                : "text-muted hover:text-foreground hover:bg-surface-elevated"
-            )}
-            aria-label={`Thème ${label}`}
-          >
-            {isActive && (
-              <motion.div
-                layoutId="activeTheme"
-                className="absolute inset-0 rounded-lg bg-primary/15 border border-primary/30"
-                transition={{
-                  type: "spring",
-                  stiffness: 500,
-                  damping: 30,
-                }}
-              />
-            )}
-            <Icon className="w-4 h-4 relative z-10" />
-            <span className="text-xs font-medium relative z-10 hidden sm:inline">
-              {label}
-            </span>
-          </button>
-        );
-      })}
-    </div>
   );
 }

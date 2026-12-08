@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useSmoothScroll } from "@/components/providers/smooth-scroll";
 import { navLinks, personalInfo, projects } from "@/data/portfolio";
 
 const Command = CommandPrimitive as unknown as typeof CommandPrimitive & {
@@ -58,6 +59,7 @@ export default function CommandPalette({ className }: CommandPaletteProps) {
   const [open, setOpen] = React.useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const { scrollTo } = useSmoothScroll();
   const { resolvedTheme, setTheme } = useTheme();
 
   React.useEffect(() => {
@@ -85,7 +87,7 @@ export default function CommandPalette({ className }: CommandPaletteProps) {
 
   const navigateToSection = (href: string) => {
     if (pathname === "/") {
-      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      scrollTo(href, { offset: -20 });
     } else {
       router.push(`/${href}`);
     }

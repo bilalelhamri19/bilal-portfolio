@@ -65,11 +65,20 @@ export const metadata: Metadata = {
     title: `${personalInfo.name} | ${personalInfo.title}`,
     description: personalInfo.summary,
     siteName: `${personalInfo.name} — Portfolio`,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${personalInfo.name} — ${personalInfo.title}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${personalInfo.name} | ${personalInfo.title}`,
     description: personalInfo.summary,
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

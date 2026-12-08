@@ -4,6 +4,29 @@ import * as React from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 
+interface SmoothScrollContextValue {
+  scrollTo: (
+    target: string | number | HTMLElement,
+    options?: { immediate?: boolean; offset?: number }
+  ) => void;
+}
+
+const SmoothScrollContext = React.createContext<SmoothScrollContextValue>({
+  scrollTo: (target) => {
+    if (typeof target === "number") {
+      window.scrollTo({ top: target, behavior: "smooth" });
+    } else if (typeof target === "string") {
+      document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  },
+});
+
+export function useSmoothScroll() {
+  return React.useContext(SmoothScrollContext);
+}
+
 export default function SmoothScroll({
   children,
 }: {
@@ -54,5 +77,33 @@ export default function SmoothScroll({
     lenis.scrollTo(0, { immediate: true });
   }, [pathname]);
 
-  return <>{children}</>;
+  const scrollTo = React.useCallback(
+    (
+      target: string | number | HTMLElement,
+      options?: { immediate?: boolean; offset?: number }
+    ) => {
+      const lenis = lenisRef.current;
+      if (lenis) {
+        lenis.scrollTo(target, options);
+        return;
+      }
+      if (typeof target === "number") {
+        window.scrollTo({
+          top: target,
+          behavior: options?.immediate ? "auto" : "smooth",
+        });
+      } else if (typeof target === "string") {
+        document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    },
+    []
+  );
+
+  return (
+    <SmoothScrollContext.Provider value={{ scrollTo }}>
+      {children}
+    </SmoothScrollContext.Provider>
+  );
 }

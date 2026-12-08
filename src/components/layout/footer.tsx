@@ -6,22 +6,21 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowUp, Mail, Phone, MapPin, Code2 } from "lucide-react";
 import { personalInfo, navLinks, socialLinks } from "@/data/portfolio";
+import { useSmoothScroll } from "@/components/providers/smooth-scroll";
 import { cn } from "@/lib/utils";
 
 export default function Footer() {
   const pathname = usePathname();
   const router = useRouter();
+  const { scrollTo } = useSmoothScroll();
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollTo(0);
   };
 
   const handleNavClick = (href: string) => {
     if (pathname === "/") {
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      scrollTo(href, { offset: -20 });
     } else {
       router.push(`/${href}`);
     }

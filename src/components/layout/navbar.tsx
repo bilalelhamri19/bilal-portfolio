@@ -14,6 +14,7 @@ import { Menu, X, Download } from "lucide-react";
 import { navLinks, personalInfo } from "@/data/portfolio";
 import CommandPalette from "@/components/ui/command-palette";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { useSmoothScroll } from "@/components/providers/smooth-scroll";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
@@ -21,6 +22,7 @@ export default function Navbar() {
   const [activeHref, setActiveHref] = React.useState<string>("#home");
   const pathname = usePathname();
   const router = useRouter();
+  const { scrollTo } = useSmoothScroll();
   const { scrollYProgress } = useScroll();
 
   const blurPx = useTransform(scrollYProgress, [0, 0.08], [10, 18]);
@@ -88,10 +90,7 @@ export default function Navbar() {
   const handleNavClick = (href: string) => {
     setOpen(false);
     if (pathname === "/") {
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      scrollTo(href, { offset: -20 });
     } else {
       router.push(`/${href}`);
     }

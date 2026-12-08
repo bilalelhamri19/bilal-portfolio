@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { personalInfo, socialLinks, projects, certifications } from "@/data/portfolio";
+import { useSmoothScroll } from "@/components/providers/smooth-scroll";
 
 const HeroParticles = dynamic(
   () => import("@/components/ui/hero-particles"),
@@ -66,8 +67,10 @@ function TypewriterRole() {
 }
 
 export default function Hero() {
+  const { scrollTo } = useSmoothScroll();
+
   const scrollToSection = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+    scrollTo(id, { offset: -20 });
   };
 
   return (
